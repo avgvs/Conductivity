@@ -1,0 +1,10 @@
+build/
+out/
+.vs/
+.idea/
+.cache/
+*.user
+build.log
+configure.log
+dist/*.zip
+*.rar
