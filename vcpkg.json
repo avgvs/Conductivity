@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg/master/scripts/vcpkg.schema.json",
   "name": "conductivity",
-  "version-string": "1.0.1",
+  "version-string": "1.0.2",
   "description": "SKSE plugin: shock spells that hit water discharge into everyone standing in it.",
   "license": "MIT",
   "builtin-baseline": "e2ed80c4ecc681bdce3db921466e766f11af053a",

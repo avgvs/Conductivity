@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.24)
 
 project(
 	Conductivity
-	VERSION 1.0.1
+	VERSION 1.0.2
 	LANGUAGES CXX
 )
 
@@ -31,8 +31,12 @@ set(SKSE_SUPPORT_XBYAK OFF CACHE BOOL "This plugin only patches vtables; no runt
 set(COMMONLIBSSE_NG_TAG "b93280e832f263dbef44e44cbe2936622a02f91a" CACHE STRING "CommonLibSSE-NG commit to fetch when extern/CommonLibSSE-NG is absent.")
 set(_clib_local "${CMAKE_CURRENT_SOURCE_DIR}/extern/CommonLibSSE-NG")
 
+# Either way it is patched for Skyrim 1.7.99+ (see cmake/CommonLibPatch.cmake).
+include(cmake/CommonLibPatch.cmake)
+
 if(EXISTS "${_clib_local}/CMakeLists.txt")
 	message(STATUS "Using CommonLibSSE-NG from ${_clib_local}")
+	apply_commonlib_patch("${_clib_local}")
 	add_subdirectory("${_clib_local}" CommonLibSSE)
 	set(commonlibsse_SOURCE_DIR "${_clib_local}")
 else()
@@ -42,6 +46,7 @@ else()
 		commonlibsse
 		GIT_REPOSITORY https://github.com/CharmedBaryon/CommonLibSSE-NG.git
 		GIT_TAG        ${COMMONLIBSSE_NG_TAG}
+		PATCH_COMMAND  git apply --ignore-whitespace "${COMMONLIB_PATCH}"
 	)
 	FetchContent_MakeAvailable(commonlibsse)
 endif()

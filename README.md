@@ -69,7 +69,7 @@ The first configure installs the vcpkg dependencies; the first build compiles Co
 
 Output: `build/<preset>/dist/` is a ready-to-install mod folder (`SKSE/Plugins/Conductivity.dll`, `.pdb` and `.ini`). Set the `SKYRIM_MODS_FOLDER` environment variable to your MO2 `mods` directory to have it copied there after every build.
 
-The plugin uses [CharmedBaryon's CommonLibSSE-NG](https://github.com/CharmedBaryon/CommonLibSSE-NG) (MIT), pinned in `extern/CommonLibSSE-NG`. If that folder is missing, CMake fetches the same commit. The alandtse fork is GPL-3.0 from v15 on, so building against it would make the plugin GPL. To build for a single runtime, pass `-DENABLE_SKYRIM_SE=OFF` and so on; by default one DLL supports SE, AE and VR.
+The plugin uses [CharmedBaryon's CommonLibSSE-NG](https://github.com/CharmedBaryon/CommonLibSSE-NG) (MIT), pinned in `extern/CommonLibSSE-NG`. If that folder is missing, CMake fetches the same commit. Either way, CMake applies `patches/commonlibsse-ng-skyrim-1.7.patch` to it: that library predates Skyrim 1.7.99, and the patch adds the new address library format and the SKSE flag that SKSE 2.3+ requires to load a plugin on 1.7. The alandtse fork is GPL-3.0 from v15 on, so building against it would make the plugin GPL. To build for a single runtime, pass `-DENABLE_SKYRIM_SE=OFF` and so on; by default one DLL supports SE, AE and VR.
 
 ## Runtime notes and limitations
 
